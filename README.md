@@ -164,7 +164,7 @@ example_data <- data.frame(
   vs   = c(760, 540, 420, 300, 250)
 )
 
-example_data$ln_pga <- model_4_geo(
+example_data$ln_pga <- model4_geo(
   mmi  = example_data$mmi,
   rrup = example_data$rrup,
   mag  = example_data$mag,
@@ -176,12 +176,12 @@ example_data$pga <- exp(example_data$ln_pga)
 example_data
 ```
 
-### Example 2: Apply the model to an existing large DYFI dataset
+### Example 2: Apply the model to an existing DYFI dataset
 
 Assume the dataset is stored in a data frame named `dat` and contains the variables `CDI`, `rrup`, `magnitude`, and `Vs30`.
 
 ```r
-dat$ln_pga <- model_4_geo(
+dat$ln_pga <- model4_geo(
   mmi  = dat$CDI,
   rrup = dat$rrup,
   mag  = dat$magnitude,
@@ -194,7 +194,7 @@ dat$PGA <- exp(dat$ln_pga)
 The corresponding ZIP-code-based model can be applied in the same way:
 
 ```r
-dat$ln_pga_zip <- model_4_zip(
+dat$ln_pga_zip <- model4_zip(
   mmi  = dat$CDI,
   rrup = dat$rrup,
   mag  = dat$magnitude,
