@@ -154,24 +154,57 @@ Source the model file:
 source("code/Upgraded_DYFI_to_PGA_Conversion_Models.R")
 ```
 
-Example using the complete 1-km geocoded model:
+### Example 1: Apply the complete 1-km geocoded model to a sample dataset
 
 ```r
-ln_pga <- model_4_geo(
-  mmi = 5,
-  rrup = 20,
-  mag = 6.0,
-  vs = 760
+example_data <- data.frame(
+  mmi  = c(3.8, 4.5, 5.2, 6.0, 6.7),
+  rrup = c(12.4, 18.7, 25.3, 41.6, 63.2),
+  mag  = c(5.8, 5.8, 6.1, 6.4, 6.4),
+  vs   = c(760, 540, 420, 300, 250)
 )
 
-pga <- exp(ln_pga)
+example_data$ln_pga <- model_4_geo(
+  mmi  = example_data$mmi,
+  rrup = example_data$rrup,
+  mag  = example_data$mag,
+  vs   = example_data$vs
+)
+
+example_data$pga <- exp(example_data$ln_pga)
+
+example_data
 ```
 
-The corresponding ZIP-code-based model is available as:
+### Example 2: Apply the model to an existing large DYFI dataset
+
+Assume the dataset is stored in a data frame named `dat` and contains the variables `CDI`, `rrup`, `magnitude`, and `Vs30`.
 
 ```r
-model_4_zip()
+dat$ln_pga <- model_4_geo(
+  mmi  = dat$CDI,
+  rrup = dat$rrup,
+  mag  = dat$magnitude,
+  vs   = dat$Vs30
+)
+
+dat$PGA <- exp(dat$ln_pga)
 ```
+
+The corresponding ZIP-code-based model can be applied in the same way:
+
+```r
+dat$ln_pga_zip <- model_4_zip(
+  mmi  = dat$CDI,
+  rrup = dat$rrup,
+  mag  = dat$magnitude,
+  vs   = dat$Vs30
+)
+
+dat$PGA_zip <- exp(dat$ln_pga_zip)
+```
+
+The model functions return the natural logarithm of PGA, `ln(PGA)`. PGA in linear units can be obtained using `exp()`.
 
 ---
 
