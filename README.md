@@ -109,9 +109,18 @@ The following variables were appended or calculated for use in this study:
 
 For the 1-km geocoded DYFI dataset, `PGA` was calculated using the geocoded-model coefficients and the following predictor variables:
 
-`MMI`, `Rrup`, earthquake magnitude, and `Vs30`: model_4_geo() from code/Upgraded_DYFI_to_PGA_Conversion_Models.R
+`MMI`, `Rrup`, earthquake magnitude, and `Vs30`.
+
+The corresponding function is:
+
+`model_4_geo()`
+
+located in:
+
+`code/Upgraded_DYFI_to_PGA_Conversion_Models.R`
 
 The provided conversion function applies the corresponding upgraded bilinear MMI-to-PGA relationship and returns PGA in units of `g`.
+
 
 ---
 
@@ -119,9 +128,52 @@ The provided conversion function applies the corresponding upgraded bilinear MMI
 
 `DYFI_Zip_Code.csv` and `DYFI_Zip_Code.rds`
 
-These files contain the DYFI dataset represented using ZIP-code-based locations.
+These files contain the DYFI dataset represented using ZIP-code-based locations. Event-specific DYFI files were retrieved from the USGS DYFI product service.
 
-This dataset is provided to allow direct comparison with the 1-km geocoded DYFI dataset.
+For each event, the corresponding ComCat event identifier and CDI index were used in the following format:
+
+`https://earthquake.usgs.gov/product/dyfi/[comcat_id]/us/[cdi_idx]/cdi_zip.txt`
+
+The original DYFI fields obtained from the USGS API include:
+
+| Variable | Description | Units |
+|---|---|---|
+| `ZIP.Location` | ZIP-code-based spatial location identifier | — |
+| `CDI` | Community Decimal Intensity | — |
+| `N_responses` | Number of DYFI responses | count |
+| `Hypo_distance` | Hypocentral distance | km |
+| `Latitude` | ZIP-code-based latitude | decimal degrees |
+| `Longitude` | ZIP-code-based longitude | decimal degrees |
+| `Suspect` | USGS suspect-data indicator | — |
+| `Standard_deviation` | Standard deviation of reported intensity | — |
+| `City` | City associated with the ZIP-code location | — |
+| `State` | State associated with the ZIP-code location | — |
+
+The following variables were appended or calculated for use in this study:
+
+| Variable | Description | Units |
+|---|---|---|
+| `comcat_id` | USGS ComCat event identifier matched to the instrumental ground-motion database | — |
+| `cdi_idx` | CDI product index obtained from the USGS DYFI product endpoint | — |
+| `rjb` | Joyner-Boore distance, calculated using the CCLD implementation available at https://github.com/bc88bc/P4CF | km |
+| `rrup` | Rupture distance, calculated using the CCLD implementation available at https://github.com/bc88bc/P4CF | km |
+| `magnitude` | Earthquake magnitude obtained from the instrumental ground-motion database | — |
+| `Vs30` | Time-averaged shear-wave velocity in the upper 30 m, obtained using the Vs30 model described by Wang et al. (2020) | m/s |
+| `PGA` | DYFI-inferred peak ground acceleration computed using the upgraded MMI-to-PGA conversion model developed in this study | g |
+
+For the ZIP-code-based DYFI dataset, `PGA` was calculated using the ZIP-code-model coefficients and the following predictor variables:
+
+`MMI`, `Rrup`, earthquake magnitude, and `Vs30`.
+
+The corresponding function is:
+
+`model_4_zip()`
+
+located in:
+
+`code/Upgraded_DYFI_to_PGA_Conversion_Models.R`
+
+The provided conversion function applies the corresponding upgraded bilinear MMI-to-PGA relationship and returns PGA in units of `g`.
 
 ---
 
