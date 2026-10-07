@@ -85,18 +85,18 @@ The 1-km geocoded representation provides improved spatial resolution compared w
 
 The original DYFI fields obtained from the USGS API include:
 
-| Variable | Description |
-|---|---|
-| `Geocoded_box` | Geocoded spatial unit identifier |
-| `CDI` | Community Decimal Intensity |
-| `N_responses` | Number of DYFI responses |
-| `Hypo_distance` | Hypocentral distance |
-| `Latitude` | Geocoded latitude |
-| `Longitude` | Geocoded longitude |
-| `Suspect` | USGS suspect-data indicator |
-| `Standard_deviation` | Standard deviation of reported intensity |
-| `City` | City associated with the geocoded location |
-| `State` | State associated with the geocoded location |
+| Variable | Description | Units |
+|---|---|---|
+| `Geocoded_box` | Geocoded spatial unit identifier | — |
+| `CDI` | Community Decimal Intensity | — |
+| `N_responses` | Number of DYFI responses | count |
+| `Hypo_distance` | Hypocentral distance | km |
+| `Latitude` | Geocoded latitude | decimal degrees |
+| `Longitude` | Geocoded longitude | decimal degrees |
+| `Suspect` | USGS suspect-data indicator | — |
+| `Standard_deviation` | Standard deviation of reported intensity | intensity units |
+| `City` | City associated with the geocoded location | — |
+| `State` | State associated with the geocoded location | — |
 
 The following variables were appended or calculated for use in this study:
 
