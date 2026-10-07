@@ -69,9 +69,50 @@ All instrumental ground-motion recordings used in the study are included; howeve
 
 `DYFI_Geocoded_1km.csv`
 
-These file contain the DYFI dataset represented using approximately 1-km geocoded locations.
+This file contain the DYFI dataset represented using approximately 1-km geocoded locations obtained from the USGS DYFI product endpoint.
 
-The geocoded representation provides improved spatial resolution compared with ZIP-code-based locations and was used to evaluate the sensitivity of the analyses to DYFI spatial resolution.
+Event-specific DYFI files were retrieved from the USGS DYFI product service:
+
+https://earthquake.usgs.gov/product/dyfi
+
+For each event, the corresponding ComCat event identifier and CDI index were used in the following format:
+
+`[comcat_id]/us/[cdi_idx]/cdi_geo_1km.txt`
+
+The 1-km geocoded representation provides improved spatial resolution compared with the ZIP-code-based DYFI locations and was used to evaluate the sensitivity of the analyses to DYFI spatial resolution.
+
+The original DYFI fields obtained from the USGS API include:
+
+| Variable | Description |
+|---|---|
+| `Geocoded_box` | Geocoded spatial unit identifier |
+| `CDI` | Community Decimal Intensity |
+| `N_responses` | Number of DYFI responses |
+| `Hypo_distance` | Hypocentral distance |
+| `Latitude` | Geocoded latitude |
+| `Longitude` | Geocoded longitude |
+| `Suspect` | USGS suspect-data indicator |
+| `Standard_deviation` | Standard deviation of reported intensity |
+| `City` | City associated with the geocoded location |
+| `State` | State associated with the geocoded location |
+
+The following variables were appended or calculated for use in this study:
+
+| Variable | Description |
+|---|---|
+| `comcat_id` | USGS ComCat event identifier matched to the instrumental ground-motion database |
+| `cdi_idx` | CDI product index obtained from the USGS DYFI product endpoint |
+| `rjb` | Joyner-Boore distance (km), calculated using the CCLD implementation available at https://github.com/bc88bc/P4CF |
+| `rrup` | Rupture distance (km), calculated using the CCLD implementation available at https://github.com/bc88bc/P4CF |
+| `magnitude` | Earthquake magnitude obtained from the instrumental ground-motion database |
+| `Vs30` | Time-averaged shear-wave velocity in the upper 30 m (m/s), obtained using the Vs30 model described by Wang et al. (2020) |
+| `PGA` | DYFI-inferred peak ground acceleration (g) computed using the upgraded MMI-to-PGA conversion model developed in this study |
+
+For the 1-km geocoded DYFI dataset, `PGA` was calculated using the geocoded-model coefficients and the following predictor variables:
+
+`MMI`, `Rrup`, earthquake magnitude, and `Vs30`: model_4_geo() from code/Upgraded_DYFI_to_PGA_Conversion_Models.R
+
+The provided conversion function applies the corresponding upgraded bilinear MMI-to-PGA relationship and returns PGA in units of `g`.
 
 ---
 
