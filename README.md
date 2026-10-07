@@ -76,7 +76,7 @@ The dataset can instead be provided separately upon request.
 Event-specific DYFI files were retrieved from the USGS DYFI product service. 
 For each event, the corresponding ComCat event identifier and CDI index were used in the following format:
 
-https://earthquake.usgs.gov/product/dyfi/`[comcat_id]/us/[cdi_idx]/cdi_geo_1km.txt`
+`https://earthquake.usgs.gov/product/dyfi/[comcat_id]/us/[cdi_idx]/cdi_geo_1km.txt`
 
 The 1-km geocoded representation provides improved spatial resolution compared with the ZIP-code-based DYFI locations and was used to evaluate the sensitivity of the analyses to DYFI spatial resolution.
 
