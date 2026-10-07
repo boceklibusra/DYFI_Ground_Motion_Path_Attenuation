@@ -187,12 +187,54 @@ These files contain paired instrumental ground-motion and DYFI records.
 
 For each instrumental ground-motion record, DYFI observations were first restricted to the same earthquake event using the ComCat event identifier (`comcat_id`). The geographically closest DYFI observation to the instrumental station was then identified.
 
-The variable `closest_dyfi_distance` represents the horizontal separation between the instrumental station and the paired DYFI location.
+The variable `closest_dyfi_distance` represents the horizontal separation between the instrumental station and the paired DYFI location. Only instrumental station–DYFI pairs with `closest_dyfi_distance < 2000 m` were retained in the paired dataset.
 
 Separate paired datasets are provided for:
 
 - 1-km geocoded DYFI locations
 - ZIP-code-based DYFI locations
+
+The paired dataset includes variables from the instrumental ground-motion database, variables from the 1-km geocoded DYFI dataset, and the calculated separation distance between each instrumental station and its paired DYFI location.
+
+Variables obtained from the instrumental ground-motion database include:
+
+| Variable | Description | Units |
+|---|---|---|
+| `motion_id` | Ground-motion record identifier | — |
+| `event_id` | Event identifier | — |
+| `station_id` | Station identifier | — |
+| `path_id` | Source-to-site path identifier | — |
+| `event_name` | Earthquake event name | — |
+| `comcat_id` | USGS ComCat event identifier | — |
+| `network_code` | Seismic network code | — |
+| `station_code` | Seismic station code | — |
+| `magnitude` | Earthquake magnitude | — |
+| `vs30` | Time-averaged shear-wave velocity in the upper 30 m | m/s |
+| `rjb` | Joyner-Boore distance | km |
+| `rrup` | Rupture distance | km |
+| `pga_rotd50` | RotD50 peak ground acceleration | g |
+
+Variables obtained from the 1-km geocoded DYFI dataset include:
+
+| Variable | Description | Units |
+|---|---|---|
+| `Geocoded_box` | Geocoded spatial unit identifier | — |
+| `CDI` | Community Decimal Intensity | — |
+| `N_responses` | Number of DYFI responses | count |
+| `Hypo_distance` | Hypocentral distance | km |
+| `Latitude` | Geocoded latitude | decimal degrees |
+| `Longitude` | Geocoded longitude | decimal degrees |
+| `Suspect` | USGS suspect-data indicator | — |
+| `Standard_deviation` | Standard deviation of reported intensity | — |
+| `City` | City associated with the geocoded location | — |
+| `State` | State associated with the geocoded location | — |
+| `cdi_seqnum` | DYFI CDI sequence number | — |
+
+The following variable was calculated during the pairing procedure:
+
+| Variable | Description | Units |
+|---|---|---|
+| `closest_dyfi_distance` | Horizontal distance between the instrumental ground-motion station and its paired DYFI location | m |
 
 ---
 
