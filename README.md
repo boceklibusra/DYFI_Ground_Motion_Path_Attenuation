@@ -141,8 +141,6 @@ where:
 - `Vs30` = time-averaged shear-wave velocity in the upper 30 m, in m/s
 - `bd` = bilinear breakpoint
 
-The model output is the natural logarithm of PGA, `ln(PGA)`.
-
 In the provided R functions, the exponential transformation is applied internally:
 
 $$
