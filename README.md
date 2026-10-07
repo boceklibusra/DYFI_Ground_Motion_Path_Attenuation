@@ -145,9 +145,11 @@ The model output is the natural logarithm of PGA, `ln(PGA)`.
 
 In the provided R functions, the exponential transformation is applied internally:
 
+$$
 \[
 PGA = \exp[\ln(PGA)]
 \]
+$$
 
 Therefore, the model functions directly return **PGA in units of g**, rather than `ln(PGA)`.
 
