@@ -94,7 +94,7 @@ The original DYFI fields obtained from the USGS API include:
 | `Latitude` | Geocoded latitude | decimal degrees |
 | `Longitude` | Geocoded longitude | decimal degrees |
 | `Suspect` | USGS suspect-data indicator | — |
-| `Standard_deviation` | Standard deviation of reported intensity | intensity units |
+| `Standard_deviation` | Standard deviation of reported intensity | — |
 | `City` | City associated with the geocoded location | — |
 | `State` | State associated with the geocoded location | — |
 
