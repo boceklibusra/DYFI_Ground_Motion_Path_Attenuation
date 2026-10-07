@@ -171,7 +171,7 @@ example_data <- data.frame(
   vs   = c(760, 540, 420, 300, 250)
 )
 
-example_data$PGA <- model4_geo(
+example_data$PGA <- model_4_geo(
   mmi  = example_data$mmi,
   rrup = example_data$rrup,
   mag  = example_data$mag,
@@ -188,7 +188,7 @@ Assume the dataset is stored in a data frame named `dat` and contains the variab
 The corresponding Geocoded-1km based model can be applied:
 
 ```r
-dat$PGA_geo <- model4_geo(
+dat$PGA_geo <- model_4_geo(
   mmi  = dat$CDI,
   rrup = dat$rrup,
   mag  = dat$magnitude,
@@ -201,7 +201,7 @@ dat$PGA_geo
 The corresponding ZIP-code-based model can be applied in the same way:
 
 ```r
-dat$PGA_zip <- model4_zip(
+dat$PGA_zip <- model_4_zip(
   mmi  = dat$CDI,
   rrup = dat$rrup,
   mag  = dat$magnitude,
