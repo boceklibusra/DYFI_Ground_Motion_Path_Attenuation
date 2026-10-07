@@ -40,10 +40,29 @@ DYFI_Ground_Motion_Path_Attenuation/
 
 `Instrumental_Ground_Motions.csv` and `Instrumental_Ground_Motions.rds`
 
-These files contain the instrumental ground-motion records used in the study.
+These files contain the instrumental ground-motion records used in this study, compiled from the NGA-West2, NGA-Subduction, NGA-East, and NGA-West3 databases.
 
-The dataset includes event, station, source, distance, site, and ground-motion information used in the DYFI-to-PGA conversion and path attenuation analyses.
+The shared dataset includes the following variables:
 
+| Variable | Description |
+|---|---|
+| `motion_id` | Ground-motion record identifier |
+| `event_id` | Event identifier |
+| `station_id` | Station identifier |
+| `path_id` | Source-to-site path identifier |
+| `event_name` | Earthquake event name |
+| `comcat_id` | USGS ComCat event identifier |
+| `network_code` | Seismic network code |
+| `station_code` | Seismic station code |
+| `magnitude` | Earthquake magnitude |
+| `vs30` | Time-averaged shear-wave velocity in the upper 30 m, in m/s |
+| `rjb` | Joyner-Boore distance, in km |
+| `rrup` | Rupture distance, in km |
+| `pga_rotd50` | RotD50 peak ground acceleration, in g |
+
+Due to redistribution restrictions associated with the original ground-motion databases, the complete source datasets are not redistributed in this repository.
+
+All instrumental ground-motion recordings used in the study are included; however, only the essential variables required for the analyses presented in this paper are shared. 
 ---
 
 ### DYFI Geocoded 1-km Dataset
