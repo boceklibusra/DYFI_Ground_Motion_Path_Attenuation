@@ -44,21 +44,21 @@ These files contain the instrumental ground-motion records used in this study, c
 
 The shared dataset includes the following variables:
 
-| Variable | Description |
-|---|---|
-| `motion_id` | Ground-motion record identifier |
-| `event_id` | Event identifier |
-| `station_id` | Station identifier |
-| `path_id` | Source-to-site path identifier |
-| `event_name` | Earthquake event name |
-| `comcat_id` | USGS ComCat event identifier |
-| `network_code` | Seismic network code |
-| `station_code` | Seismic station code |
-| `magnitude` | Earthquake magnitude |
-| `vs30` | Time-averaged shear-wave velocity in the upper 30 m, in m/s |
-| `rjb` | Joyner-Boore distance, in km |
-| `rrup` | Rupture distance, in km |
-| `pga_rotd50` | RotD50 peak ground acceleration, in g |
+| Variable | Description | Units |
+|---|---|---|
+| `motion_id` | Ground-motion record identifier | — |
+| `event_id` | Event identifier | — |
+| `station_id` | Station identifier | — |
+| `path_id` | Source-to-site path identifier | — |
+| `event_name` | Earthquake event name | — |
+| `comcat_id` | USGS ComCat event identifier | — |
+| `network_code` | Seismic network code | — |
+| `station_code` | Seismic station code | — |
+| `magnitude` | Earthquake magnitude | — |
+| `vs30` | Time-averaged shear-wave velocity in the upper 30 m | m/s |
+| `rjb` | Joyner-Boore distance | km |
+| `rrup` | Rupture distance | km |
+| `pga_rotd50` | RotD50 peak ground acceleration | g |
 
 Due to redistribution restrictions associated with the original ground-motion databases, the complete source datasets are not redistributed in this repository.
 All instrumental ground-motion recordings used in the study are included; however, only the essential variables required for the analyses presented in this paper are shared.
@@ -100,15 +100,15 @@ The original DYFI fields obtained from the USGS API include:
 
 The following variables were appended or calculated for use in this study:
 
-| Variable | Description |
-|---|---|
-| `comcat_id` | USGS ComCat event identifier matched to the instrumental ground-motion database |
-| `cdi_idx` | CDI product index obtained from the USGS DYFI product endpoint |
-| `rjb` | Joyner-Boore distance (km), calculated using the CCLD implementation available at https://github.com/bc88bc/P4CF |
-| `rrup` | Rupture distance (km), calculated using the CCLD implementation available at https://github.com/bc88bc/P4CF |
-| `magnitude` | Earthquake magnitude obtained from the instrumental ground-motion database |
-| `Vs30` | Time-averaged shear-wave velocity in the upper 30 m (m/s), obtained using the Vs30 model described by Wang et al. (2020) |
-| `PGA` | DYFI-inferred peak ground acceleration (g) computed using the upgraded MMI-to-PGA conversion model developed in this study |
+| Variable | Description | Units |
+|---|---|---|
+| `comcat_id` | USGS ComCat event identifier matched to the instrumental ground-motion database | — |
+| `cdi_idx` | CDI product index obtained from the USGS DYFI product endpoint | — |
+| `rjb` | Joyner-Boore distance, calculated using the CCLD implementation available at https://github.com/bc88bc/P4CF | km |
+| `rrup` | Rupture distance, calculated using the CCLD implementation available at https://github.com/bc88bc/P4CF | km |
+| `magnitude` | Earthquake magnitude obtained from the instrumental ground-motion database | — |
+| `Vs30` | Time-averaged shear-wave velocity in the upper 30 m, obtained using the Vs30 model described by Wang et al. (2020) | m/s |
+| `PGA` | DYFI-inferred peak ground acceleration computed using the upgraded MMI-to-PGA conversion model developed in this study | g |
 
 For the 1-km geocoded DYFI dataset, `PGA` was calculated using the geocoded-model coefficients and the following predictor variables:
 
