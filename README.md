@@ -61,8 +61,8 @@ The shared dataset includes the following variables:
 | `pga_rotd50` | RotD50 peak ground acceleration, in g |
 
 Due to redistribution restrictions associated with the original ground-motion databases, the complete source datasets are not redistributed in this repository.
+All instrumental ground-motion recordings used in the study are included; however, only the essential variables required for the analyses presented in this paper are shared.
 
-All instrumental ground-motion recordings used in the study are included; however, only the essential variables required for the analyses presented in this paper are shared. 
 ---
 
 ### DYFI Geocoded 1-km Dataset
