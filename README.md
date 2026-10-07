@@ -48,9 +48,9 @@ The dataset includes event, station, source, distance, site, and ground-motion i
 
 ### DYFI Geocoded 1-km Dataset
 
-`DYFI_Geocoded_1km.csv` and `DYFI_Geocoded_1km.rds`
+`DYFI_Geocoded_1km.csv`
 
-These files contain the DYFI dataset represented using approximately 1-km geocoded locations.
+These file contain the DYFI dataset represented using approximately 1-km geocoded locations.
 
 The geocoded representation provides improved spatial resolution compared with ZIP-code-based locations and was used to evaluate the sensitivity of the analyses to DYFI spatial resolution.
 
