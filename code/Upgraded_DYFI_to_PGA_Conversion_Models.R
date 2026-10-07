@@ -32,7 +32,7 @@
 #   vs   = Vs30 (m/s)
 #
 # Output:
-#   Natural logarithm of PGA, ln(PGA)
+#   PGA (g).
 
 
 ## ========================================================================
@@ -46,7 +46,7 @@ model_1_geo <- function(mmi, a0 = -8.290, a1 = 1.041 ,
   
   b0 <- a0 + (a1 - b1)*bd
   
-  ifelse(mmi < bd, a0 + a1 * mmi, b0 + b1 * mmi)
+  exp(ifelse(mmi < bd, a0 + a1 * mmi, b0 + b1 * mmi))
 }
 
 # Model 2: MMI + Rrup + Magnitude
@@ -58,8 +58,8 @@ model_2_geo <- function(mmi, a0 = -6.464, a1 = 0.482 ,
   
   b0 <- a0 + (a1 - b1)*bd
   
-  ifelse(mmi < bd, a0 + a1 * mmi + c * log(rrup) + d * mag,
-         b0 + b1 * mmi  + c * log(rrup) + d * mag)
+  exp(ifelse(mmi < bd, a0 + a1 * mmi + c * log(rrup) + d * mag,
+         b0 + b1 * mmi  + c * log(rrup) + d * mag))
 }
 
 # Model 3: MMI + Vs30
@@ -70,13 +70,13 @@ model_3_geo <- function(mmi, a0 = -5.710, a1 = 1.023 ,
   
   b0 <- a0 + (a1 - b1)*bd
   
-  ifelse(mmi < bd, a0 + a1 * mmi +  v * log(vs),
-         b0 + b1 * mmi + v * log(vs))
+  exp(ifelse(mmi < bd, a0 + a1 * mmi +  v * log(vs),
+         b0 + b1 * mmi + v * log(vs)))
 }
 
 # Model 4: MMI + Rrup + Magnitude + Vs30
 
-model4_geo <- function(mmi, a0 = -4.302, a1 = 0.469 ,
+model_4_geo <- function(mmi, a0 = -4.302, a1 = 0.469 ,
                    bd = 4.345, b1 = 0.029, 
                    rrup, c = -1.139, 
                    mag, d = 0.935,
@@ -84,8 +84,8 @@ model4_geo <- function(mmi, a0 = -4.302, a1 = 0.469 ,
   
   b0 <- a0 + (a1 - b1)*bd
   
-  ifelse(mmi < bd, a0 + a1 * mmi + c * log(rrup) + d * mag +  v * log(vs),
-         b0 + b1 * mmi  + c * log(rrup) + d * mag + v * log(vs))
+  exp(ifelse(mmi < bd, a0 + a1 * mmi + c * log(rrup) + d * mag +  v * log(vs),
+         b0 + b1 * mmi  + c * log(rrup) + d * mag + v * log(vs)))
 }
 
 ## ========================================================================
@@ -99,7 +99,7 @@ model_1_zip <- function(mmi, a0 = -9.459, a1 = 1.383 ,
   
   b0 <- a0 + (a1 - b1)*bd
   
-  ifelse(mmi < bd, a0 + a1 * mmi, b0 + b1 * mmi)
+  exp(ifelse(mmi < bd, a0 + a1 * mmi, b0 + b1 * mmi))
 }
 
 # Model 2: MMI + Rrup + Magnitude
@@ -111,8 +111,8 @@ model_2_zip <- function(mmi, a0 = -7.097, a1 = 0.733 ,
   
   b0 <- a0 + (a1 - b1)*bd
   
-  ifelse(mmi < bd, a0 + a1 * mmi + c * log(rrup) + d * mag,
-         b0 + b1 * mmi  + c * log(rrup) + d * mag)
+  exp(ifelse(mmi < bd, a0 + a1 * mmi + c * log(rrup) + d * mag,
+         b0 + b1 * mmi  + c * log(rrup) + d * mag))
 }
 
 # Model 3: MMI + Vs30
@@ -123,13 +123,13 @@ model_3_zip <- function(mmi, a0 = -5.670, a1 = 1.349 ,
   
   b0 <- a0 + (a1 - b1)*bd
   
-  ifelse(mmi < bd, a0 + a1 * mmi +  v * log(vs),
-         b0 + b1 * mmi + v * log(vs))
+  exp(ifelse(mmi < bd, a0 + a1 * mmi +  v * log(vs),
+         b0 + b1 * mmi + v * log(vs)))
 }
 
 # Model 4: MMI + Rrup + Magnitude + Vs30
 
-model4_zip <- function(mmi, a0 = -4.022, a1 = 0.715 ,
+model_4_zip <- function(mmi, a0 = -4.022, a1 = 0.715 ,
                      bd = 4.413, b1 = 0.057, 
                      rrup, c = -1.033, 
                      mag, d = 0.805,
@@ -137,8 +137,8 @@ model4_zip <- function(mmi, a0 = -4.022, a1 = 0.715 ,
   
   b0 <- a0 + (a1 - b1)*bd
   
-  ifelse(mmi < bd, a0 + a1 * mmi + c * log(rrup) + d * mag +  v * log(vs),
-         b0 + b1 * mmi  + c * log(rrup) + d * mag + v * log(vs))
+  exp(ifelse(mmi < bd, a0 + a1 * mmi + c * log(rrup) + d * mag +  v * log(vs),
+         b0 + b1 * mmi  + c * log(rrup) + d * mag + v * log(vs)))
 }
 
 # Example:
@@ -149,4 +149,4 @@ model4_zip <- function(mmi, a0 = -4.022, a1 = 0.715 ,
 #   vs   = 760
 # )
 #
-# pga <- exp(ln_pga)
+# pga <- ln_pga
