@@ -67,7 +67,7 @@ All instrumental ground-motion recordings used in the study are included; howeve
 
 ### DYFI Geocoded 1-km Dataset
 
-`DYFI_Geocoded_1km.csv`
+`DYFI_Geocoded_1km.rds`
 
 This file contain the DYFI dataset represented using approximately 1-km geocoded locations obtained from the USGS DYFI product endpoint.
 Because the full CSV file exceeds 25 MB limit, it is not included directly in this repository. 
