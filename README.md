@@ -21,7 +21,6 @@ DYFI_Ground_Motion_Path_Attenuation/
 └── data/
     ├── 17_Selected_CA_Events.csv
     ├── 17_Selected_CA_Events.rds
-    ├── DYFI_Geocoded_1km.csv
     ├── DYFI_Geocoded_1km.rds
     ├── DYFI_Zip_Code.csv
     ├── DYFI_Zip_Code.rds
@@ -164,47 +163,47 @@ example_data <- data.frame(
   vs   = c(760, 540, 420, 300, 250)
 )
 
-example_data$ln_pga <- model4_geo(
+example_data$PGA <- model4_geo(
   mmi  = example_data$mmi,
   rrup = example_data$rrup,
   mag  = example_data$mag,
   vs   = example_data$vs
 )
 
-example_data$pga <- exp(example_data$ln_pga)
-
-example_data
+example_data$PGA
 ```
 
 ### Example 2: Apply the model to an existing DYFI dataset
 
 Assume the dataset is stored in a data frame named `dat` and contains the variables `CDI`, `rrup`, `magnitude`, and `Vs30`.
 
+The corresponding Geocoded-1km based model can be applied:
+
 ```r
-dat$ln_pga <- model4_geo(
+dat$PGA_geo <- model4_geo(
   mmi  = dat$CDI,
   rrup = dat$rrup,
   mag  = dat$magnitude,
   vs   = dat$Vs30
 )
 
-dat$PGA <- exp(dat$ln_pga)
+dat$PGA_geo
 ```
 
 The corresponding ZIP-code-based model can be applied in the same way:
 
 ```r
-dat$ln_pga_zip <- model4_zip(
+dat$PGA_zip <- model4_zip(
   mmi  = dat$CDI,
   rrup = dat$rrup,
   mag  = dat$magnitude,
   vs   = dat$Vs30
 )
 
-dat$PGA_zip <- exp(dat$ln_pga_zip)
+dat$PGA_zip
 ```
 
-The model functions return the natural logarithm of PGA, `ln(PGA)`. PGA in linear units can be obtained using `exp()`.
+The model functions return the PGA, in unit g.
 
 ---
 
