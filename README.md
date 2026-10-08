@@ -324,12 +324,16 @@ Eight bilinear DYFI-to-PGA conversion functions are provided: four developed usi
 
 For each spatial representation, the models progressively incorporate additional predictor variables:
 
-| Function | Predictors |
-|---|---|
-| `model_1_geo()` / `model_1_zip()` | MMI only |
-| `model_2_geo()` / `model_2_zip()` | MMI + `Rrup` + magnitude |
-| `model_3_geo()` / `model_3_zip()` | MMI + `Vs30` |
-| `model_4_geo()` / `model_4_zip()` | MMI + `Rrup` + magnitude + `Vs30` |
+| Function | Function Inputs | Model Predictors | DYFI Representation |
+|---|---|---|---|
+| `model_1_geo(mmi)` | `mmi` | MMI | 1-km geocoded |
+| `model_2_geo(mmi, rrup, mag)` | `mmi`, `rrup`, `mag` | MMI + `Rrup` + magnitude | 1-km geocoded |
+| `model_3_geo(mmi, vs)` | `mmi`, `vs` | MMI + `Vs30` | 1-km geocoded |
+| `model_4_geo(mmi, rrup, mag, vs)` | `mmi`, `rrup`, `mag`, `vs` | MMI + `Rrup` + magnitude + `Vs30` | 1-km geocoded |
+| `model_1_zip(mmi)` | `mmi` | MMI | ZIP-code-based |
+| `model_2_zip(mmi, rrup, mag)` | `mmi`, `rrup`, `mag` | MMI + `Rrup` + magnitude | ZIP-code-based |
+| `model_3_zip(mmi, vs)` | `mmi`, `vs` | MMI + `Vs30` | ZIP-code-based |
+| `model_4_zip(mmi, rrup, mag, vs)` | `mmi`, `rrup`, `mag`, `vs` | MMI + `Rrup` + magnitude + `Vs30` | ZIP-code-based |
 
 Among the four models, `model_4_geo()` and `model_4_zip()` represent the most complete formulations because they include MMI, rupture distance, earthquake magnitude, and site condition.
 
