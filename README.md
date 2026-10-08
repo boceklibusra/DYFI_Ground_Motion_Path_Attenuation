@@ -230,6 +230,22 @@ Variables obtained from the 1-km geocoded DYFI dataset include:
 | `State` | State associated with the geocoded location | — |
 | `cdi_seqnum` | DYFI CDI sequence number | — |
 
+Variables obtained from the ZIP-coded DYFI dataset include:
+
+| Variable | Description | Units |
+|---|---|---|
+| `ZIP.Location` | ZIP-code-based spatial location identifier | — |
+| `CDI` | Community Decimal Intensity | — |
+| `N_responses` | Number of DYFI responses | count |
+| `Hypo_distance` | Hypocentral distance | km |
+| `Latitude` | ZIP-code-based latitude | decimal degrees |
+| `Longitude` | ZIP-code-based longitude | decimal degrees |
+| `Suspect` | USGS suspect-data indicator | — |
+| `Standard_deviation` | Standard deviation of reported intensity | intensity units |
+| `City` | City associated with the ZIP-code location | — |
+| `State` | State associated with the ZIP-code location | — |
+| `cdi_seqnum` | DYFI CDI sequence number | — |
+
 The following variable was calculated during the pairing procedure:
 
 | Variable | Description | Units |
