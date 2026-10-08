@@ -1,4 +1,4 @@
-"motion_id","event_id","station_id","path_id","event_name","comcat_id","network_code","station_code","magnitude","vs30","rjb","rrup","pga_rotd50","ZIP.Location","CDI","N_responses","Hypo_distance","Latitude","Longitude","Suspect","Standard_deviation","City","State","cdi_seqnum","closest_dyfi_distance"
+"motion_id","event_id","station_id","path_id","event_name","comcat_id","network_code","station_code","magnitude","vs30","rjb","rrup","pga_rotd50","ZIP.Location","CDI","N_responses","Hypo_distance","Latitude","Longitude","Suspect","Standard_deviation","City","State","cdi_idx","closest_dyfi_distance"
 68,30,322,66,"San Fernando","ci3347678","CE","24303",6.61,316.46,22.77,22.77,0.21729,"90038",5.6,1,37,34.089,-118.3267,0,0.33,"Los Angeles","CA","1787420839928",1218.75156972007
 79,30,492,77,"San Fernando","ci3347678","CE","80053",6.61,399,25.47,25.47,0.10575,"91106",6.4,4,39,34.139,-118.1276,0,0.302,"Pasadena","CA","1787420839928",608.102564900383
 81,30,83,79,"San Fernando","ci3347678","CE","269",6.61,529.1,35.54,38.97,0.13125,"93543",7.2,1,41,34.5075,-117.9373,0,0.33,"Littlerock","CA","1787420839928",1406.33152332281

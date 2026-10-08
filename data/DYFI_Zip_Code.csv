@@ -1,4 +1,4 @@
-"ZIP.Location","CDI","N_responses","Hypo_distance","Latitude","Longitude","Suspect","Standard_deviation","City","State","comcat_id","cdi_seqnum","rjb","rrup","magnitude","Vs30","PGA"
+"ZIP.Location","CDI","N_responses","Hypo_distance","Latitude","Longitude","Suspect","Standard_deviation","City","State","comcat_id","cdi_idx","rjb","rrup","magnitude","Vs30","PGA"
 "93203",8,1,23,35.1094,-118.8286,0,0.33,"Arvin","CA","ci3319401","1766774984091",NA,NA,NA,NA,NA
 "93561",7.9,3,50,35.1543,-118.5042,0,0.311,"Tehachapi","CA","ci3319401","1766774984091",NA,NA,NA,NA,NA
 "93534",7.7,1,82,34.7202,-118.1485,0,0.33,"Lancaster","CA","ci3319401","1766774984091",NA,NA,NA,NA,NA
