@@ -259,7 +259,7 @@ The following variable was calculated during the pairing procedure:
 `17_Selected_CA_Events.csv` and `17_Selected_CA_Events.rds`
 
 These files contain the 17 California earthquake events selected for the short-distance path attenuation analysis.
-
+Events were selected if they contained at least 30 instrumental ground-motion records and at least 30 DYFI reports within 30 km of the source. This selection yielded 17 events, all located in California, with moment magnitudes ranging from 3.6 to 6.69.
 The selected events were used to compare attenuation behavior derived from instrumental recordings and DYFI-inferred PGA.
 
 ---
