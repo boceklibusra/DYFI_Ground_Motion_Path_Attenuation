@@ -105,7 +105,7 @@ The following variables were appended or calculated for use in this study:
 | `rrup` | Rupture distance, calculated using the CCLD implementation available at https://github.com/bc88bc/P4CF | km |
 | `magnitude` | Earthquake magnitude obtained from the instrumental ground-motion database | — |
 | `Vs30` | Time-averaged shear-wave velocity in the upper 30 m, obtained using the Vs30 model described by Wang et al. (2020) | m/s |
-| `PGA` | DYFI-inferred peak ground acceleration computed using the upgraded MMI-to-PGA conversion model developed in this study | g |
+| `PGA` | DYFI-inferred peak ground acceleration computed using the upgraded MMI-to-PGA conversion model, model_4_geo(mmi, rrup, mag, vs), developed in this study | g |
 
 For the 1-km geocoded DYFI dataset, `PGA` was calculated using the geocoded-model coefficients and the following predictor variables:
 
@@ -159,7 +159,7 @@ The following variables were appended or calculated for use in this study:
 | `rrup` | Rupture distance, calculated using the CCLD implementation available at https://github.com/bc88bc/P4CF | km |
 | `magnitude` | Earthquake magnitude obtained from the instrumental ground-motion database | — |
 | `Vs30` | Time-averaged shear-wave velocity in the upper 30 m, obtained using the Vs30 model described by Wang et al. (2020) | m/s |
-| `PGA` | DYFI-inferred peak ground acceleration computed using the upgraded MMI-to-PGA conversion model developed in this study | g |
+| `PGA` | DYFI-inferred peak ground acceleration computed using the upgraded MMI-to-PGA conversion model, model_4_zip(mmi, rrup, mag, vs), developed in this study | g |
 
 For the ZIP-code-based DYFI dataset, `PGA` was calculated using the ZIP-code-model coefficients and the following predictor variables:
 
