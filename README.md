@@ -228,7 +228,7 @@ Variables obtained from the 1-km geocoded DYFI dataset include:
 | `Standard_deviation` | Standard deviation of reported intensity | — |
 | `City` | City associated with the geocoded location | — |
 | `State` | State associated with the geocoded location | — |
-| `cdi_seqnum` | DYFI CDI sequence number | — |
+| `cdi_idx` | DYFI CDI sequence number | — |
 
 Variables obtained from the ZIP-coded DYFI dataset include:
 
@@ -244,7 +244,7 @@ Variables obtained from the ZIP-coded DYFI dataset include:
 | `Standard_deviation` | Standard deviation of reported intensity | — |
 | `City` | City associated with the ZIP-code location | — |
 | `State` | State associated with the ZIP-code location | — |
-| `cdi_seqnum` | DYFI CDI sequence number | — |
+| `cdi_idx` | DYFI CDI sequence number | — |
 
 The following variable was calculated during the pairing procedure:
 
