@@ -318,7 +318,20 @@ PGA = \exp[\ln(PGA)]
 \
 $$
 
-Therefore, the model functions directly return **PGA in units of g**, rather than `ln(PGA)`.
+Therefore, the model functions directly return **PGA in units of g**.
+
+Eight bilinear DYFI-to-PGA conversion functions are provided: four developed using the 1-km geocoded DYFI dataset and four developed using the ZIP-code-based DYFI dataset.
+
+For each spatial representation, the models progressively incorporate additional predictor variables:
+
+| Function | Predictors |
+|---|---|
+| `model_1_geo()` / `model_1_zip()` | MMI only |
+| `model_2_geo()` / `model_2_zip()` | MMI + `Rrup` + magnitude |
+| `model_3_geo()` / `model_3_zip()` | MMI + `Vs30` |
+| `model_4_geo()` / `model_4_zip()` | MMI + `Rrup` + magnitude + `Vs30` |
+
+Among the four models, `model_4_geo()` and `model_4_zip()` represent the most complete formulations because they include MMI, rupture distance, earthquake magnitude, and site condition.
 
 ---
 
