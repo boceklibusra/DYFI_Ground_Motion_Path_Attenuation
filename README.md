@@ -241,7 +241,7 @@ Variables obtained from the ZIP-coded DYFI dataset include:
 | `Latitude` | ZIP-code-based latitude | decimal degrees |
 | `Longitude` | ZIP-code-based longitude | decimal degrees |
 | `Suspect` | USGS suspect-data indicator | — |
-| `Standard_deviation` | Standard deviation of reported intensity | intensity units |
+| `Standard_deviation` | Standard deviation of reported intensity | — |
 | `City` | City associated with the ZIP-code location | — |
 | `State` | State associated with the ZIP-code location | — |
 | `cdi_seqnum` | DYFI CDI sequence number | — |
