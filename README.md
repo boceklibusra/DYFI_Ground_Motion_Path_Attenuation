@@ -194,7 +194,7 @@ Separate paired datasets are provided for:
 - 1-km geocoded DYFI locations
 - ZIP-code-based DYFI locations
 
-The paired dataset includes variables from the instrumental ground-motion database, variables from the 1-km geocoded DYFI dataset, and the calculated separation distance between each instrumental station and its paired DYFI location.
+Each paired dataset includes variables from the instrumental ground-motion database, variables from the corresponding DYFI dataset (1-km geocoded or ZIP-code-based), and the calculated separation distance between each instrumental station and its paired DYFI location.
 
 Variables obtained from the instrumental ground-motion database include:
 
